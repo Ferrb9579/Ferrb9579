@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452" role="img" aria-labelledby="t d" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16">
+<title id="t">Hey, I'm Fanisus. I write Rust that draws its own pixels.</title>
+<desc id="d">A terminal. A mistyped cargo command fails, fak corrects it, and the fixed command builds and runs Fanisus.</desc>
+<style>
+.s{animation:show .01s linear both}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@keyframes type{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.t{transform-box:fill-box;transform-origin:left}
+@media (prefers-reduced-motion:reduce){.s,.t{animation:none!important}}
+</style>
+<rect x=".5" y=".5" width="719" height="451" rx="10" fill="#1a1512" stroke="#3a2f28"/>
+<path d="M.5 38.5H719.5" stroke="#3a2f28"/>
+<text x="360.0" y="25" fill="#a39486" font-size="13" text-anchor="middle">fanisus: ~/dev</text>
+<g class="s" style="animation-delay:0.25s"><text x="30.0" y="72" fill="#ff8a4c" textLength="19.2" xml:space="preserve" font-weight="700">❯ </text></g>
+<clipPath id="c1"><rect class="t" x="49.2" y="56" width="279.4" height="22" style="animation:type 1.5s steps(29) 0.6s both"/></clipPath><g clip-path="url(#c1)"><text x="49.2" y="72" fill="#f3e9df" textLength="278.4" xml:space="preserve">cagro run --relase -p fanisus</text></g>
+<g class="s" style="animation-delay:2.3s"><text x="30.0" y="97" fill="#f2776b" textLength="230.4" xml:space="preserve">cagro: command not found</text></g>
+<g class="s" style="animation-delay:2.75s"><text x="30.0" y="131" fill="#ff8a4c" textLength="19.2" xml:space="preserve" font-weight="700">❯ </text></g>
+<clipPath id="c2"><rect class="t" x="49.2" y="115" width="29.8" height="22" style="animation:type 0.4s steps(3) 3.1s both"/></clipPath><g clip-path="url(#c2)"><text x="49.2" y="131" fill="#f3e9df" textLength="28.8" xml:space="preserve">fak</text></g>
+<g class="s" style="animation-delay:4.0s"><text x="30.0" y="156" fill="#f2776b" textLength="297.6" xml:space="preserve">- cagro run --relase -p fanisus</text></g>
+<g class="s" style="animation-delay:4.15s"><text x="30.0" y="179" fill="#a9c77d" textLength="307.2" xml:space="preserve">+ cargo run --release -p fanisus</text></g>
+<g class="s" style="animation-delay:4.3s"><text x="30.0" y="204" fill="#a39486" textLength="393.6" xml:space="preserve">Press Enter to run it or Ctrl+C to cancel</text></g>
+<g class="s" style="animation-delay:5.3s"><text x="30.0" y="240" fill="#a9c77d" textLength="124.8" xml:space="preserve" font-weight="700">   Compiling </text><text x="154.8" y="240" fill="#f3e9df" textLength="67.2" xml:space="preserve">incular</text><text x="222.0" y="240" fill="#a39486" textLength="288.0" xml:space="preserve"> (a GPU-rendered UI framework)</text></g>
+<g class="s" style="animation-delay:5.65s"><text x="30.0" y="263" fill="#a9c77d" textLength="124.8" xml:space="preserve" font-weight="700">   Compiling </text><text x="154.8" y="263" fill="#f3e9df" textLength="86.4" xml:space="preserve">spoutpeak</text><text x="241.2" y="263" fill="#a39486" textLength="163.2" xml:space="preserve"> (a media center)</text></g>
+<g class="s" style="animation-delay:6.0s"><text x="30.0" y="286" fill="#a9c77d" textLength="124.8" xml:space="preserve" font-weight="700">   Compiling </text><text x="154.8" y="286" fill="#f3e9df" textLength="67.2" xml:space="preserve">rambler</text><text x="222.0" y="286" fill="#a39486" textLength="230.4" xml:space="preserve"> (offline voice-to-text)</text></g>
+<g class="s" style="animation-delay:6.5s"><text x="30.0" y="309" fill="#a9c77d" textLength="124.8" xml:space="preserve" font-weight="700">    Finished </text><text x="154.8" y="309" fill="#f3e9df" textLength="278.4" xml:space="preserve">`release` profile [optimized]</text></g>
+<g class="s" style="animation-delay:6.75s"><text x="30.0" y="332" fill="#a9c77d" textLength="124.8" xml:space="preserve" font-weight="700">     Running </text><text x="154.8" y="332" fill="#f3e9df" textLength="86.4" xml:space="preserve">`fanisus`</text></g>
+<g class="s" style="animation-delay:7.2s"><text x="30" y="388" fill="#ff8a4c" font-size="38" font-weight="700">Hey, I'm Fanisus.</text><text x="30" y="421" fill="#f3e9df" font-size="18">I write Rust that draws its own pixels.</text></g>
+</svg>
