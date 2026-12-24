@@ -4,9 +4,9 @@
 
 I wanted to build desktop apps in Rust, so I started with the UI framework. Now I build the apps on top of it, and I'm building **[Fabort](https://fabort.com)**.
 
-<img src="https://raw.githubusercontent.com/Ferrb9579/Ferrb9579/output/life.gif" width="100%" alt="My contribution graph turning into a running Game of Life">
+<img src="https://raw.githubusercontent.com/Ferrb9579/Ferrb9579/output/game.gif" width="100%" alt="A retro game playing itself, with my last year of commits as the level">
 
-That's my last year of commits playing Conway's Game of Life. [A Rust program in this repo](generator) redraws it, and the terminal above, every six hours.
+That's my last year of commits as a video game, playing itself. [A Rust program in this repo](generator) puts on a new game every three days and redraws it all every six hours.
 
 ## Fabort
 
