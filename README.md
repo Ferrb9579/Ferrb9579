@@ -1,12 +1,10 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Ferrb9579/Ferrb9579/output/terminal.svg" alt="A terminal where a mistyped cargo command gets fixed by fak, then runs and prints: Hey, I'm Fanisus. I force electrons to do math.">
-</p>
+<img src="assets/header.svg" width="100%" alt="I force electrons to do math.">
 
 I wanted to build desktop apps in Rust, so I started with the UI framework. Now I build the apps on top of it, and I'm building **[Fabort](https://fabort.com)**.
 
 <img src="https://raw.githubusercontent.com/Ferrb9579/Ferrb9579/output/game.gif" width="100%" alt="A retro game playing itself, with my last year of commits as the level">
 
-That's my last year of commits as a video game, playing itself. [A Rust program in this repo](generator) puts on a new game every three days and redraws it all every six hours.
+That's my last year of commits as a video game, playing itself. [A Rust program in this repo](generator) puts on a new game every three days and redraws it every six hours.
 
 ## Fabort
 

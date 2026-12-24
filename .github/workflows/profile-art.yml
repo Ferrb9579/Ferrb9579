@@ -41,13 +41,13 @@ jobs:
           cargo +stable run --release --locked --manifest-path generator/Cargo.toml -- \
             generator/data dist "$(TZ=Asia/Kolkata date +%F)" "$GAME"
 
-      # The images live alone on the `output` branch, so master's history stays clean.
+      # The game lives alone on the `output` branch, so master's history stays clean.
       - name: Publish
         working-directory: dist
         run: |
           git init --quiet --initial-branch=output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add terminal.svg game.gif
+          git add game.gif
           git commit --quiet --message "Redraw profile art"
           git push --quiet --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output

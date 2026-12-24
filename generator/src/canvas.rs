@@ -42,7 +42,7 @@ pub const PALETTE: [[u8; 3]; 16] = [
     [0x00, 0x00, 0x00],
 ];
 
-/// The same colors with the background of the winter header.
+/// The same colors with the background for snowy games.
 pub fn winter_palette() -> [[u8; 3]; 16] {
     let mut palette = PALETTE;
     palette[BG as usize] = [0x1c, 0x0c, 0x16];
