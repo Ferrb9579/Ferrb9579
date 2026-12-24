@@ -44,40 +44,20 @@ pub fn session(svg: &mut String, flags: &str, repos: &[Repo], contributions: u64
     line(svg, 97, 2.3, &[("cagro: command not found", RED)]);
     typed(svg, 2, 131, "fak", 3.1, 0.4);
     line(svg, 156, 4.0, &[(&format!("- {typo}"), RED)]);
-    line(
-        svg,
-        179,
-        4.15,
-        &[(&format!("+ cargo run --release {flags}"), GREEN)],
-    );
-    line(
-        svg,
-        204,
-        4.3,
-        &[("Press Enter to run it or Ctrl+C to cancel", DIM)],
-    );
+    line(svg, 179, 4.15, &[(&format!("+ cargo run --release {flags}"), GREEN)]);
+    line(svg, 204, 4.3, &[("Press Enter to run it or Ctrl+C to cancel", DIM)]);
 
     let (mut y, mut at) = (240, 5.3);
     for repo in repos {
         let name: String = repo.name.chars().take(28).collect();
         let pushed = format!(" (pushed {})", short_date(&repo.pushed_at));
-        line(
-            svg,
-            y,
-            at,
-            &[("   Compiling ", GREEN), (&name, TEXT), (&pushed, DIM)],
-        );
+        line(svg, y, at, &[("   Compiling ", GREEN), (&name, TEXT), (&pushed, DIM)]);
         y += 23;
         at += 0.35;
     }
     let total = format!("{} contributions this past year", thousands(contributions));
     line(svg, y, 6.5, &[("    Finished ", GREEN), (&total, TEXT)]);
-    line(
-        svg,
-        y + 23,
-        6.75,
-        &[("     Running ", GREEN), ("`fanisus`", TEXT)],
-    );
+    line(svg, y + 23, 6.75, &[("     Running ", GREEN), ("`fanisus`", TEXT)]);
     svg.push_str(GREETING);
 }
 
@@ -118,9 +98,8 @@ fn run(svg: &mut String, x: f32, y: u32, text: &str, color: &str) -> f32 {
 
 /// `2026-12-24T05:20:29Z` becomes `Dec 24`.
 fn short_date(iso: &str) -> String {
-    const MONTHS: [&str; 12] = [
-        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-    ];
+    const MONTHS: [&str; 12] =
+        ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     let field = |range| iso.get(range).and_then(|s: &str| s.parse::<usize>().ok());
     match (field(5..7), field(8..10)) {
         (Some(month @ 1..=12), Some(day)) => format!("{} {day}", MONTHS[month - 1]),
