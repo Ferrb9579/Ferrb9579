@@ -17,6 +17,8 @@ const TICKS_PER_FRAME: u32 = 2;
 const FRAME_DELAY: u16 = 7;
 /// How long a finished game stays on screen before it starts over.
 const ENCORE: u32 = 45;
+/// With less time left than this, a finished game keeps its final score up instead.
+const SHORTEST_REPLAY: u32 = 240;
 const SCALE: usize = 2;
 
 pub fn record(kind: Kind, year: &Year, winter: bool, seed: u32) -> Result<Vec<u8>> {
@@ -34,7 +36,7 @@ pub fn record(kind: Kind, year: &Year, winter: bool, seed: u32) -> Result<Vec<u8
         snow.step();
         if game.done() {
             finished += 1;
-            if finished > ENCORE {
+            if finished > ENCORE && TICKS - tick > SHORTEST_REPLAY {
                 finished = 0;
                 game = kind.start(year, &mut rng);
             }

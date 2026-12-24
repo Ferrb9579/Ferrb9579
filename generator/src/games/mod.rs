@@ -30,6 +30,7 @@ const ROTATION: &[Kind] = &[
     Kind::Snowman,
     Kind::Invaders,
     Kind::Life,
+    Kind::Electrons,
 ];
 
 pub trait Game {
