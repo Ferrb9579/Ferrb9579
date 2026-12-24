@@ -1,6 +1,6 @@
 //! Conway's Game of Life, seeded with the contribution calendar.
 
-use crate::Result;
+use crate::{Result, christmas::Rng};
 use gif::{DisposalMethod, Encoder, Frame, Repeat};
 use std::collections::HashSet;
 
@@ -17,36 +17,68 @@ const TRAIL: u8 = 4;
 /// Background, empty cell, four fading trails, four calendar levels, newborn,
 /// and an entry that marks pixels as unchanged since the previous frame.
 const PALETTE: [[u8; 3]; 12] = [
-    [0x1a, 0x15, 0x12],
-    [0x25, 0x1e, 0x1a],
-    [0x2b, 0x20, 0x1a],
-    [0x35, 0x24, 0x1b],
-    [0x43, 0x29, 0x1c],
-    [0x55, 0x2f, 0x1d],
-    [0x6e, 0x38, 0x1f],
-    [0xa3, 0x4c, 0x23],
-    [0xd9, 0x68, 0x30],
-    [0xff, 0x8a, 0x4c],
-    [0xff, 0xd9, 0xb0],
-    [0, 0, 0],
+    [0x14, 0x0c, 0x0d],
+    [0x1f, 0x14, 0x15],
+    [0x2a, 0x15, 0x17],
+    [0x3a, 0x17, 0x1a],
+    [0x4f, 0x1a, 0x1d],
+    [0x6b, 0x1c, 0x1f],
+    [0x5e, 0x14, 0x16],
+    [0x94, 0x18, 0x1a],
+    [0xc9, 0x21, 0x1f],
+    [0xf5, 0x40, 0x3a],
+    [0xff, 0xd9, 0xd3],
+    [0x00, 0x00, 0x00],
 ];
 const EMPTY: u8 = 1;
 const LEVEL: u8 = 5;
+/// The color a cell that keeps surviving cools down to.
+const SETTLED: u8 = 8;
 const NEWBORN: u8 = 10;
 const UNCHANGED: u8 = 11;
 
+/// The same entries as a winter dusk, then red, evergreen and warm
+/// white bulbs, and falling snow.
+const CHRISTMAS_PALETTE: [[u8; 3]; 16] = [
+    [0x1c, 0x0c, 0x16],
+    [0x2a, 0x14, 0x20],
+    [0x36, 0x18, 0x27],
+    [0x45, 0x20, 0x2f],
+    [0x5a, 0x29, 0x37],
+    [0x74, 0x34, 0x40],
+    [0x5e, 0x14, 0x16],
+    [0x94, 0x18, 0x1a],
+    [0xc9, 0x21, 0x1f],
+    [0xf5, 0x40, 0x3a],
+    [0xff, 0xfa, 0xf5],
+    [0x00, 0x00, 0x00],
+    [0xf5, 0x40, 0x3a],
+    [0x3f, 0xae, 0x74],
+    [0xff, 0xe3, 0xd6],
+    [0x9c, 0x7a, 0x88],
+];
+const BULB: u8 = 12;
+const SNOW: u8 = 15;
+/// Length of an ordinary frame, in hundredths of a second.
+const TICK: u16 = 11;
+
 type Grid = Vec<Vec<bool>>;
 
-pub fn render(weeks: &[Vec<u64>]) -> Result<Vec<u8>> {
+pub fn render(weeks: &[Vec<u64>], christmas: bool) -> Result<Vec<u8>> {
     let columns = weeks.len() + 2 * MARGIN;
     let width = u16::try_from(2 * PAD + columns * CELL - GAP)?;
     let height = u16::try_from(2 * PAD + ROWS * CELL - GAP)?;
 
     let mut bytes = Vec::new();
-    let mut gif = Encoder::new(&mut bytes, width, height, PALETTE.as_flattened())?;
+    let palette = if christmas {
+        CHRISTMAS_PALETTE.as_flattened()
+    } else {
+        PALETTE.as_flattened()
+    };
+    let mut gif = Encoder::new(&mut bytes, width, height, palette)?;
     gif.set_repeat(Repeat::Infinite)?;
     let mut shown: Vec<u8> = Vec::new();
-    let mut push = |colors: &[Vec<u8>], centiseconds: u16| -> Result<()> {
+    let mut write = |colors: &[Vec<u8>], centiseconds: u16| -> Result<()> {
         let pixels = paint(colors, usize::from(width), usize::from(height));
         let mut changes = pixels.clone();
         for (pixel, before) in changes.iter_mut().zip(&shown) {
@@ -61,9 +93,20 @@ pub fn render(weeks: &[Vec<u64>]) -> Result<Vec<u8>> {
         gif.write_frame(&frame)?;
         Ok(())
     };
+    let mut snow = Snowfall::new(columns);
+    let mut push = |colors: &[Vec<u8>], centiseconds: u16, bulbs: bool| -> Result<()> {
+        if !christmas {
+            return write(colors, centiseconds);
+        }
+        // Snow keeps falling through the pauses, so they become several frames.
+        for _ in 0..centiseconds.div_ceil(TICK) {
+            write(&snow.decorate(colors, bulbs), TICK)?;
+        }
+        Ok(())
+    };
 
     let (calendar, mut alive) = seed(weeks, columns);
-    push(&calendar, 220)?;
+    push(&calendar, 220, false)?;
 
     let mut heat: Vec<Vec<u8>> = alive
         .iter()
@@ -73,7 +116,7 @@ pub fn render(weeks: &[Vec<u64>]) -> Result<Vec<u8>> {
                 .collect()
         })
         .collect();
-    push(&heat, 70)?;
+    push(&heat, 70, true)?;
 
     let mut seen = HashSet::from([alive.clone()]);
     for _ in 0..MAX_GENERATIONS {
@@ -83,22 +126,60 @@ pub fn render(weeks: &[Vec<u64>]) -> Result<Vec<u8>> {
                 *color = match (alive[y][x], next[y][x]) {
                     (false, true) => NEWBORN,
                     // Survivors cool from newborn down to a steady orange.
-                    (true, true) => (*color - 1).max(LEVEL + 3),
+                    (true, true) => (*color - 1).max(SETTLED),
                     (true, false) => EMPTY + TRAIL,
                     (false, false) => (*color - 1).max(EMPTY),
                 };
             }
         }
         alive = next;
-        push(&heat, 11)?;
+        push(&heat, TICK, true)?;
         // Once a state repeats, the rest of the run is already known.
         if !seen.insert(alive.clone()) {
             break;
         }
     }
-    push(&heat, 120)?;
+    push(&heat, 120, true)?;
     drop(gif);
     Ok(bytes)
+}
+
+/// Snow that drifts down behind the live cells.
+struct Snowfall {
+    /// Column, starting row, and how many frames it takes to fall one row.
+    flakes: Vec<(usize, usize, usize)>,
+    frame: usize,
+}
+
+impl Snowfall {
+    fn new(columns: usize) -> Self {
+        let mut rng = Rng(0x5eed);
+        let mut below = |n: usize| (rng.range(0.0, n as f32) as usize).min(n - 1);
+        let flakes = (0..columns)
+            .map(|_| (below(columns), below(ROWS), 2 + below(3)))
+            .collect();
+        Self { flakes, frame: 0 }
+    }
+
+    /// Adds the snow and, for live cells, turns settled ones into colored bulbs.
+    fn decorate(&mut self, colors: &[Vec<u8>], bulbs: bool) -> Vec<Vec<u8>> {
+        let mut scene = colors.to_vec();
+        for (y, row) in scene.iter_mut().enumerate() {
+            for (x, color) in row.iter_mut().enumerate() {
+                if bulbs && *color == SETTLED {
+                    *color = BULB + ((x + 2 * y) % 3) as u8;
+                }
+            }
+        }
+        for &(x, start, pace) in &self.flakes {
+            let y = (start + self.frame / pace) % ROWS;
+            if scene[y][x] == EMPTY {
+                scene[y][x] = SNOW;
+            }
+        }
+        self.frame += 1;
+        scene
+    }
 }
 
 /// The calendar as colors, and the busier half of its active days as live cells.
@@ -170,15 +251,10 @@ mod tests {
 
     #[test]
     fn renders_an_empty_and_a_partial_year() {
-        assert!(
-            render(&vec![vec![0; 7]; 53])
-                .unwrap()
-                .starts_with(b"GIF89a")
-        );
-        assert!(
-            render(&[vec![0, 3], vec![9; 7]])
-                .unwrap()
-                .starts_with(b"GIF89a")
-        );
+        for christmas in [false, true] {
+            for weeks in [vec![vec![0; 7]; 53], vec![vec![0, 3], vec![9; 7]]] {
+                assert!(render(&weeks, christmas).unwrap().starts_with(b"GIF89a"));
+            }
+        }
     }
 }

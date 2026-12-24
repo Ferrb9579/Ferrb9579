@@ -28,10 +28,11 @@ jobs:
       - name: Fetch live data
         run: bash generator/fetch.sh generator/data
 
+      # December gets the Christmas version, by the calendar in India.
       - name: Draw
         run: |
           rustup update stable --no-self-update
-          cargo +stable run --release --locked --manifest-path generator/Cargo.toml -- generator/data dist
+          cargo +stable run --release --locked --manifest-path generator/Cargo.toml -- generator/data dist "$(TZ=Asia/Kolkata date +%m)"
 
       # The images live alone on the `output` branch, so master's history stays clean.
       - name: Publish

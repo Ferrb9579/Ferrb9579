@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Ferrb9579/Ferrb9579/output/terminal.svg" width="720" alt="A terminal where a mistyped cargo command gets fixed by fak, then runs and prints: Hey, I'm Fanisus. I force electrons to do math.">
+  <img src="https://raw.githubusercontent.com/Ferrb9579/Ferrb9579/output/terminal.svg" alt="A terminal where a mistyped cargo command gets fixed by fak, then runs and prints: Hey, I'm Fanisus. I force electrons to do math.">
 </p>
 
 I wanted to build desktop apps in Rust, so I started with the UI framework. Now I build the apps on top of it, and I'm building **[Fabort](https://fabort.com)**.
@@ -14,7 +14,7 @@ That's my last year of commits playing Conway's Game of Life. [A Rust program in
 
 ## Incular
 
-[![crates.io](https://img.shields.io/crates/v/incular?style=flat-square&color=c2541b)](https://crates.io/crates/incular)
+[![crates.io](https://img.shields.io/crates/v/incular?style=flat-square&color=ae0b09)](https://crates.io/crates/incular)
 [![docs.rs](https://img.shields.io/docsrs/incular?style=flat-square)](https://docs.rs/incular)
 
 A declarative UI framework for native desktop apps. You describe widgets and state in Rust, and it renders them on the GPU with WGPU on Windows, Linux, and macOS. I'm 5,800+ commits in.

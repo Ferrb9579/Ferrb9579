@@ -1,7 +1,9 @@
 //! Draws the profile's `terminal.svg` and `life.gif` from live GitHub data.
 //!
-//! Usage: `profile-art <data-dir> <output-dir>`, after `fetch.sh <data-dir>`.
+//! Usage: `profile-art <data-dir> <output-dir> <month>`, after `fetch.sh <data-dir>`.
+//! Month 12 draws the Christmas version of both.
 
+mod christmas;
 mod life;
 mod terminal;
 
@@ -18,10 +20,11 @@ pub struct Repo {
 
 fn main() -> Result<()> {
     let args: Vec<String> = env::args().skip(1).collect();
-    let [data, out] = args.as_slice() else {
-        return Err("usage: profile-art <data-dir> <output-dir>".into());
+    let [data, out, month] = args.as_slice() else {
+        return Err("usage: profile-art <data-dir> <output-dir> <month>".into());
     };
     let (data, out) = (Path::new(data), Path::new(out));
+    let christmas = month.parse::<u8>()? == 12;
     fs::create_dir_all(out)?;
 
     let calendar = read_json(&data.join("calendar.json"))?;
@@ -37,8 +40,13 @@ fn main() -> Result<()> {
     repos.sort_by(|a, b| b.pushed_at.cmp(&a.pushed_at));
     repos.truncate(3);
 
-    fs::write(out.join("terminal.svg"), terminal::render(&repos, total))?;
-    fs::write(out.join("life.gif"), life::render(&weeks)?)?;
+    let header = if christmas {
+        christmas::render(&repos, total)
+    } else {
+        terminal::render(&repos, total)
+    };
+    fs::write(out.join("terminal.svg"), header)?;
+    fs::write(out.join("life.gif"), life::render(&weeks, christmas)?)?;
     Ok(())
 }
 

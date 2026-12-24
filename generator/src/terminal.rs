@@ -7,11 +7,11 @@ const LEFT: f32 = 30.0;
 /// Every character is pinned to this width, so any monospace font lines up.
 const CHAR: f32 = 9.6;
 
-const TEXT: &str = "#f3e9df";
-const DIM: &str = "#a39486";
-const RUST: &str = "#ff8a4c";
+const TEXT: &str = "#f6e9e8";
+const DIM: &str = "#ab9190";
+const CRIMSON: &str = "#f5403a";
 const GREEN: &str = "#a9c77d";
-const RED: &str = "#f2776b";
+const RED: &str = "#d98a88";
 
 const HEAD: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452" role="img" aria-labelledby="t" font-family="ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,'DejaVu Sans Mono',monospace" font-size="16">
 <title id="t">Hey, I'm Fanisus. I force electrons to do math.</title>
@@ -22,34 +22,36 @@ const HEAD: &str = r##"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 
 @keyframes type{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.s,.t{animation:none!important}}
 </style>
-<rect x=".5" y=".5" width="719" height="451" rx="10" fill="#1a1512" stroke="#3a2f28"/>
-<path d="M.5 38.5H719.5" stroke="#3a2f28"/>
-<text x="360" y="25" fill="#a39486" font-size="13" text-anchor="middle">fanisus: ~/dev</text>
+<rect x=".5" y=".5" width="719" height="451" rx="10" fill="#140c0d" stroke="#40242a"/>
+<path d="M.5 38.5H719.5" stroke="#40242a"/>
+<text x="360" y="25" fill="#ab9190" font-size="13" text-anchor="middle">fanisus: ~/dev</text>
 "##;
 
-const GREETING: &str = r##"<g class="s" style="animation-delay:7.2s"><text x="30" y="388" fill="#ff8a4c" font-size="38" font-weight="700">Hey, I'm Fanisus.</text><text x="30" y="421" fill="#f3e9df" font-size="18">I force electrons to do math.</text></g>
-</svg>
+const GREETING: &str = r##"<g class="s" style="animation-delay:7.2s"><text x="30" y="388" fill="#f5403a" font-size="38" font-weight="700">Hey, I'm Fanisus.</text><text x="30" y="421" fill="#f6e9e8" font-size="18">I force electrons to do math.</text></g>
 "##;
 
 pub fn render(repos: &[Repo], contributions: u64) -> String {
     let mut svg = String::from(HEAD);
-    typed(&mut svg, 1, 72, "cagro run --relase -p fanisus", 0.6, 1.5);
-    line(&mut svg, 97, 2.3, &[("cagro: command not found", RED)]);
-    typed(&mut svg, 2, 131, "fak", 3.1, 0.4);
+    session(&mut svg, "-p fanisus", repos, contributions);
+    svg.push_str("</svg>\n");
+    svg
+}
+
+/// Everything typed and printed inside the window. `flags` end the cargo command.
+pub fn session(svg: &mut String, flags: &str, repos: &[Repo], contributions: u64) {
+    let typo = format!("cagro run --relase {flags}");
+    typed(svg, 1, 72, &typo, 0.6, 1.5);
+    line(svg, 97, 2.3, &[("cagro: command not found", RED)]);
+    typed(svg, 2, 131, "fak", 3.1, 0.4);
+    line(svg, 156, 4.0, &[(&format!("- {typo}"), RED)]);
     line(
-        &mut svg,
-        156,
-        4.0,
-        &[("- cagro run --relase -p fanisus", RED)],
-    );
-    line(
-        &mut svg,
+        svg,
         179,
         4.15,
-        &[("+ cargo run --release -p fanisus", GREEN)],
+        &[(&format!("+ cargo run --release {flags}"), GREEN)],
     );
     line(
-        &mut svg,
+        svg,
         204,
         4.3,
         &[("Press Enter to run it or Ctrl+C to cancel", DIM)],
@@ -60,7 +62,7 @@ pub fn render(repos: &[Repo], contributions: u64) -> String {
         let name: String = repo.name.chars().take(28).collect();
         let pushed = format!(" (pushed {})", short_date(&repo.pushed_at));
         line(
-            &mut svg,
+            svg,
             y,
             at,
             &[("   Compiling ", GREEN), (&name, TEXT), (&pushed, DIM)],
@@ -69,20 +71,14 @@ pub fn render(repos: &[Repo], contributions: u64) -> String {
         at += 0.35;
     }
     let total = format!("{} contributions this past year", thousands(contributions));
+    line(svg, y, 6.5, &[("    Finished ", GREEN), (&total, TEXT)]);
     line(
-        &mut svg,
-        y,
-        6.5,
-        &[("    Finished ", GREEN), (&total, TEXT)],
-    );
-    line(
-        &mut svg,
+        svg,
         y + 23,
         6.75,
         &[("     Running ", GREEN), ("`fanisus`", TEXT)],
     );
     svg.push_str(GREETING);
-    svg
 }
 
 fn line(svg: &mut String, y: u32, at: f32, parts: &[(&str, &str)]) {
@@ -96,7 +92,7 @@ fn line(svg: &mut String, y: u32, at: f32, parts: &[(&str, &str)]) {
 
 /// A prompt whose command is revealed one character at a time.
 fn typed(svg: &mut String, id: u32, y: u32, command: &str, at: f32, seconds: f32) {
-    line(svg, y, at - 0.35, &[("❯", RUST)]);
+    line(svg, y, at - 0.35, &[("❯", CRIMSON)]);
     let (x, top) = (LEFT + 2.0 * CHAR, y - 16);
     let steps = command.chars().count();
     let width = steps as f32 * CHAR + 1.0;
