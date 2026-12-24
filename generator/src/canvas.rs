@@ -121,15 +121,16 @@ impl Canvas {
 
     pub fn title_bar(&mut self, title: &str, score: &str) {
         self.fill(0, 0, WIDTH, BAR, DIM);
-        self.text(6, title, WHITE);
-        self.text(WIDTH - 6 - score.len() as i32 * 8 + 2, score, HOT);
+        self.text(6, 3 - BAR, title, WHITE);
+        self.text(WIDTH - 6 - score.len() as i32 * 8 + 2, 3 - BAR, score, HOT);
     }
 
-    fn text(&mut self, x: i32, text: &str, color: u8) {
+    /// Letters are 6 by 10 pixels, 8 apart.
+    pub fn text(&mut self, x: i32, y: i32, text: &str, color: u8) {
         for (i, c) in (0..).zip(text.chars()) {
             for (row, bits) in (0..).zip(glyph(c)) {
                 for column in (0..3).filter(|column| bits >> (2 - column) & 1 == 1) {
-                    self.fill(x + i * 8 + column * 2, 3 + row * 2, 2, 2, color);
+                    self.fill(x + i * 8 + column * 2, y + BAR + row * 2, 2, 2, color);
                 }
             }
         }

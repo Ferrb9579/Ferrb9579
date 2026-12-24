@@ -80,7 +80,7 @@ impl Game for Flappy {
     fn draw(&self, canvas: &mut Canvas) {
         for i in 0..24 {
             // A skyline far behind the pipes.
-            let x = (i * 40) as f32 - self.scroll * 0.3 % 40.0;
+            let x = (i * 40) as f32;
             canvas.rect(x as i32, HEIGHT - 22 - i * 13 % 17, 30, 40, DIM);
         }
         for (week, gap) in self.gaps.iter().enumerate() {
@@ -93,12 +93,12 @@ impl Game for Flappy {
             canvas.rect(x, 0, width, top, LEVEL + 1);
             canvas.rect(x, bottom, width, HEIGHT, LEVEL + 1);
             for column in 0..4 {
-                for row in 0..2 {
+                for row in 0..1 {
                     let level = self.levels[week][(row as usize + column as usize * 2) % DAYS];
                     let color = if level > 0 { LEVEL + level } else { MID };
                     let x = left + column * 8;
-                    canvas.rect(x, top - 14 - row * 8, 7, 7, color);
-                    canvas.rect(x, bottom + 7 + row * 8, 7, 7, color);
+                    canvas.rect(x, top - 14 - row * 8, 8, 8, color);
+                    canvas.rect(x, bottom + 6 + row * 8, 8, 8, color);
                 }
             }
             canvas.rect(left - 3, top - 6, PIPE as i32 + 6, 6, RED);

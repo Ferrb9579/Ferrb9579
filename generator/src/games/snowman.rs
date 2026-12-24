@@ -67,7 +67,10 @@ impl Snowman {
         let ground = std::array::from_fn(|week| {
             // The run starts and ends on solid snow.
             let solid = heights[week] > 0.0 || week < 3 || week == WEEKS - 1;
-            solid.then(|| HEIGHT as f32 - 34.0 - (heights[week].powi(3) * 6.0).round() * 13.0)
+            // Ranked, so one enormous week does not flatten all the others.
+            let quieter = heights.iter().filter(|&&other| other < heights[week]).count();
+            let steps = quieter * 6 / WEEKS;
+            solid.then_some(HEIGHT as f32 - 34.0 - steps as f32 * 13.0)
         });
         let mut game = Self {
             ground,

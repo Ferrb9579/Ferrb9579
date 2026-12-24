@@ -2,8 +2,8 @@
 
 mod bomber;
 mod breakout;
+mod electrons;
 mod flappy;
-mod frogger;
 mod invaders;
 mod life;
 mod missile;
@@ -19,8 +19,18 @@ use std::collections::VecDeque;
 const DAYS_PER_GAME: i64 = 3;
 
 /// The games CI cycles through, in order.
-const ROTATION: &[Kind] =
-    &[Kind::PacMan, Kind::Tetris, Kind::Breakout, Kind::Snake, Kind::Invaders, Kind::Life];
+const ROTATION: &[Kind] = &[
+    Kind::PacMan,
+    Kind::Bomber,
+    Kind::Tetris,
+    Kind::Missile,
+    Kind::Breakout,
+    Kind::Flappy,
+    Kind::Snake,
+    Kind::Snowman,
+    Kind::Invaders,
+    Kind::Life,
+];
 
 pub trait Game {
     /// Advances a thirtieth of a second.
@@ -65,10 +75,10 @@ games! {
     Invaders "space-invaders" "SPACE INVADERS" invaders::Invaders::new,
     Life "game-of-life" "GAME OF LIFE" life::Life::new,
     Snowman "snowman-run" "SNOWMAN RUN" snowman::Snowman::new,
-    Frogger "frogger" "FROGGER" frogger::Frogger::new,
     Bomber "bomberman" "BOMBERMAN" bomber::Bomber::new,
     Missile "missile-command" "MISSILE COMMAND" missile::Missile::new,
     Flappy "flappy-ferris" "FLAPPY FERRIS" flappy::Flappy::new,
+    Electrons "electron-wrangler" "ELECTRON WRANGLER" electrons::Electrons::new,
 }
 
 /// The game for a day, counted from any fixed date.
